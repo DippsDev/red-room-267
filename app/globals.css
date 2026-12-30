@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+@theme {
+  --breakpoint-lg: 62rem; /* 992px */
+  --breakpoint-xl: 75rem; /* 1200px */
+  --color-maroon: #93272c;
+  --color-cream: #ebe3d7;
+  --color-sand: #e3d7c6;
+  --color-gold: #b9975b;
+  --color-book: #af1917;
+  --color-media: #a3a3a3;
+  --color-media-dark: #575757;
+  --animate-splash-in: splash-in .8s ease backwards;
+  --animate-splash-out: splash-out .6s ease forwards;
+  --default-transition-timing-function: ease;
+  --animate-rise: rise .45s ease backwards;
+  @keyframes rise { from { opacity: 0; translate: 0 10px; } }
+  @keyframes splash-in { from { opacity: 0; } }
+  @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+}
+@theme inline {
+  --font-display: var(--font-cormorant), 'Times New Roman', serif;
+  --font-sans: var(--font-montserrat), 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html { color-scheme: light; @apply bg-cream motion-safe:scroll-smooth lg:scroll-pt-[54px]; }
+  body { @apply overflow-x-clip font-sans text-[13px]/[26px] font-medium text-maroon uppercase; }
+  h1, h2, h3 { @apply font-display font-medium; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-current; }
+  [tabindex='-1']:focus { @apply outline-none; }
+  @media screen { [data-wait] > * { opacity: 0; } } /* Set in Reveals.jsx until the group scrolls into view. */
+}
+
+/* Page side margins: 40px on phones, 60px on tablets, 80px on desktop. */
+@utility px-page { @apply px-10 md:px-[60px] xl:px-20; }
+
+@utility title-lg { @apply text-[30px]/[36px] md:text-[36px]/[42px]; }
+@utility title-md { @apply text-[26px]/[32px] md:text-[30px]/[36px]; }
+@utility title-sm { @apply text-[22px]/[28px] md:text-[25px]/[30px]; }
+
+@utility lace {
+  height: 35px;
+  background: url('/divider.svg') repeat-x left center / auto 35px;
+}
+
+/* The hero picture drifts down at a fifth of the scroll speed. */
+@utility parallax {
+  @supports (animation-timeline: scroll()) {
+    animation: parallax linear both;
+    animation-timeline: scroll();
+    animation-range: 0 100svh;
+  }
+}
+@keyframes parallax { to { translate: 0 20svh; } }
+
+/* Draws a path from start to end, like a pen. The offset passes 1 so the round tip stays hidden before its turn. */
+@utility pen-stroke {
+  stroke-dasharray: 1 2;
+  animation: pen-stroke linear backwards;
+}
+@keyframes pen-stroke { from { stroke-dashoffset: 1.1; } }
+
+/* Scroll hint: light runs down a thin line, then drains out at the bottom. It stays in place, so it also runs with reduced motion on. */
+@utility scroll-line {
+  background: linear-gradient(currentColor 0 0) no-repeat top / 100% 0 color-mix(in srgb, currentColor 30%, transparent);
+  animation: scroll-line 2.2s ease-in-out infinite;
+}
+@keyframes scroll-line {
+  0% { background-size: 100% 0; background-position: top; }
+  50% { background-size: 100% 100%; background-position: top; }
+  50.01% { background-size: 100% 100%; background-position: bottom; }
+  100% { background-size: 100% 0; background-position: bottom; }
+}

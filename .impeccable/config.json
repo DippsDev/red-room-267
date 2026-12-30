@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "app/globals.css"
+        ],
+        "createdAt": "2026-12-30T14:13:42.070Z",
+        "reason": "Claude triage: single-colour linear-gradient clipped to text, used as the scroll-linked fill wipe the user requested; resting text is one solid colour"
+      }
+    ]
+  }
+}
